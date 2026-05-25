@@ -1,0 +1,10 @@
+{
+  "name": "project-agent",
+  "version": "0.1.0",
+  "tasks": [
+    "create-docs",
+    "init",
+    "scaffold-js"
+  ],
+  "author": ""
+}

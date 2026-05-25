@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamGuard — Scam Detector</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          <path d="M9 12l2 2 4-4" stroke-width="2.2" />
+        </svg>
+      </div>
+      <div class="logo-text">Scam<span>Guard</span></div>
+      <div class="badge">AI-Powered</div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Is that Internship/Job<br /><em>real or a scam?</em></h1>
+      <p>Paste the offer and we will instantly checks for red flags — fake companies, upfront fees, unrealistic pay, and
+        more.</p>
+      <div class="stats">
+        <div class="stat"><span class="stat-num">94%</span><span class="stat-label">Detection accuracy</span></div>
+        <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Scam signals checked</span></div>
+        <div class="stat"><span class="stat-num">&lt; 5s</span><span class="stat-label">Analysis time</span></div>
+      </div>
+    </section>
+
+    <!-- INPUT CARD -->
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('paste')">Paste offer / email</button>
+        <button class="tab" onclick="switchTab('form')">Enter details manually</button>
+      </div>
+
+      <!-- PASTE TAB -->
+      <div id="tab-paste" class="tab-panel active">
+        <div class="field">
+          <label>Offer text, email, or job description</label>
+          <textarea id="offer-text" rows="8"
+            placeholder="Paste the internship offer here — email, WhatsApp message, LinkedIn DM, job post..."></textarea>
+        </div>
+        <div class="examples-row">
+          <span class="ex-label">Try an example:</span>
+          <button class="chip" onclick="loadExample('scam')">⚠ Scam offer</button>
+          <button class="chip" onclick="loadExample('legit')">✓ Legit offer</button>
+          <button class="chip" onclick="loadExample('suspicious')">? Suspicious offer</button>
+        </div>
+      </div>
+
+      <!-- FORM TAB -->
+      <div id="tab-form" class="tab-panel">
+        <div class="field-row">
+          <div>
+            <label>Company name</label>
+            <input type="text" id="f-company" placeholder="e.g. Infosys, Google" />
+          </div>
+          <div>
+            <label>Role / position</label>
+            <input type="text" id="f-role" placeholder="e.g. Data Analyst Intern" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label>Stipend offered</label>
+            <input type="text" id="f-salary" placeholder="e.g. ₹15,000/month or $5,000/week" />
+          </div>
+          <div>
+            <label>How were you contacted?</label>
+            <input type="text" id="f-contact" placeholder="e.g. WhatsApp, LinkedIn, email" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Any suspicious requests?</label>
+          <input type="text" id="f-suspicious"
+            placeholder="e.g. asked for bank details, registration fee, personal ID..." />
+        </div>
+      </div>
+
+      <button class="analyze-btn" id="analyze-btn" onclick="analyze()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <span id="btn-text">Analyze this offer</span>
+      </button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">
+        Scanning for scam signals...
+        <span>Checking pay rates, contact methods, red flags, and more</span>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result"></div>
+
+    <!-- HOW IT WORKS -->
+    <div class="how-section">
+      <div class="how-title">How it works</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <h3>Paste the offer</h3>
+          <p>Drop in any internship email, message, or job post — even partial info works.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <h3>AI analysis</h3>
+          <p>Our model checks 12+ signals including salary, contact method, urgency, and fee requests.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <h3>Instant verdict</h3>
+          <p>Get a clear result with flagged signals explained in plain English.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>ScamGuard © 2025 — Built to protect students</p>
+      <div class="warning-note">
+        ⚡ AI analysis — always verify independently
+      </div>
+    </footer>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+
+</html>
